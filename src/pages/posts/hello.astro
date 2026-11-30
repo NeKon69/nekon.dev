@@ -1,0 +1,27 @@
+---
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title></title>
+	</head>
+    <div id="clock"></div>
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const clock = document.getElementById('clock')
+            if (clock)
+                clock.textContent = now.toLocaleString();
+        }
+        updateClock();
+        setInterval(updateClock, 10);
+    </script>
+	<body>
+        <p>Hello {}</p>
+	</body>
+</html>

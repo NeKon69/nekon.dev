@@ -1,0 +1,57 @@
+{
+	# Since we recieve this connection from local service, disable https for it
+	auto_https off
+	# Expect original connection data to port 8080 from localhost in xver 1 format
+	servers 127.0.0.1:8080 {
+		listener_wrappers {
+			proxy_protocol {
+				allow 127.0.0.1/32
+			}
+		}
+		# Load cloudflare IP list
+		import cloudflare-proxies.caddy
+		client_ip_headers CF-Connecting-IP
+	}
+}
+
+:8080 {
+	# Listen on localhost
+	bind 127.0.0.1
+
+	# Redirect to another port for a vnc panel on specific addresses
+	@vnc host vnc.nekon.dev my-cdn.undo.it
+	handle @vnc {
+		reverse_proxy 127.0.0.1:7000
+	}
+
+	# Serve main page
+	@site host nekon.dev www.nekon.dev
+	handle @site {
+		root * /var/www/nekon.dev
+		file_server
+	}
+
+	# Same page, but with developments on top that have not went public yet
+	@next host next.nekon.dev
+	handle @next {
+		root * /var/www/nekon.dev-next
+
+		# No cache to indicate that this needs to be ran every time a new connection is established
+		header /api/ip Cache-Control "no-cache"
+		# Since earlier we set listening for the actual connection data, this should now expose the actual connectee ip instead of localhost
+		respond /api/ip "{client_ip}"
+
+		file_server
+	}
+
+	# Everything else is 404
+	handle {
+		error 404
+	}
+
+	handle_errors {
+		rewrite * /404.html
+		root * /var/www/nekon.dev
+		file_server
+	}
+}
