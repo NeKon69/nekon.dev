@@ -27,7 +27,7 @@ if cmp -s -- "${new}" "${proxies}"; then
      exit 0
 fi
 
-if [-f "${proxies}" ] then; 
+if [ -f "${proxies}" ]; then
     cp -p -- "${proxies}" "${old}"
 fi
 chmod 0644 -- "${new}"

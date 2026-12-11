@@ -26,3 +26,5 @@ pnpm-debug.log*
 .nvim/
 # vscode trash
 .vscode/
+# pycache
+__pycache__/

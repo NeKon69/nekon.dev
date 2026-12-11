@@ -1,0 +1,14 @@
+[Unit]
+Description=A uvicorn server for nekon.dev
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt
+ExecStart=/opt/nekon_api/.venv/bin/python3 -m uvicorn nekon_api.main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
