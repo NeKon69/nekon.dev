@@ -18,6 +18,15 @@
     # Listen on localhost
     bind 127.0.0.1
 
+    # Serve the same robots.txt for every host on this server (nekon.dev,
+    # subdomains, anything else pointed here). Source of truth:
+    # public/robots.txt in the repo, synced to the server by deploy.sh.
+    @robots path /robots.txt
+    handle @robots {
+        root * /var/www/nekon.dev
+        file_server
+    }
+
     # Redirect to another port for a vnc panel on specific addresses
     @vnc host vnc.nekon.dev my-cdn.undo.it
     handle @vnc {

@@ -1,0 +1,8 @@
+# robots.txt for https://nekon.dev
+# Directive syntax: RFC 9309 (https://datatracker.ietf.org/doc/html/rfc9309)
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# No sitemap yet - one will be referenced here once the blog has published posts.

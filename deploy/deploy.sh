@@ -43,6 +43,15 @@ rm -f ./Caddyfile
 '
 }
 
+sync_robots() {
+    scp -p ./public/robots.txt opencode@5.175.138.183:./robots.txt
+
+    remote '
+    sudo -n install -o caddy -g caddy -m 0644 ./robots.txt /var/www/nekon.dev/robots.txt
+    rm -f ./robots.txt
+    '
+}
+
 restart_uvicorn() {
 remote 'sudo -n install -d -o root -g root -m 0755 /opt/nekon_api/'
 rsync -r --rsync-path="sudo rsync" --exclude='__pycache__' ./api/ opencode@5.175.138.183:/opt/nekon_api/
@@ -60,4 +69,5 @@ chmod +x ./scripts/*.sh
 
 prepare
 restart_caddy
+sync_robots
 restart_uvicorn
