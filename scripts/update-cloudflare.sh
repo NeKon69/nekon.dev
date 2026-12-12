@@ -21,10 +21,10 @@ restore() {
 # On script exit, call the cleanup fucnction
 trap cleanup EXIT
 
-python3 /usr/local/bin/update-cloudflare.py > "$new"
+python3 /usr/local/bin/update-cloudflare.py >"$new"
 
 if cmp -s -- "${new}" "${proxies}"; then
-     exit 0
+    exit 0
 fi
 
 if [ -f "${proxies}" ]; then
